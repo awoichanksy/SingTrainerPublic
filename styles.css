@@ -166,11 +166,51 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; 
     background: linear-gradient(180deg, var(--primary-light), var(--primary));
     color: #fff; font-family: var(--display); font-weight: 700; font-size: 18px;
 }
+.feature-shot { display: block; width: 100%; height: auto; margin-top: auto; border: 1px solid var(--line); border-radius: 18px; }
+.stair .feature-shot { width: calc(100% + 28px); max-width: none; margin-inline: -14px; margin-bottom: -14px; }
+/* "Find the note": the voice starts too low, climbs in two steps and hits the note;
+   then, as in the app, the walls turn gold and a gold ring spreads. 7 s loop;
+   the dot eases with the same curve as the trace, so it stays on the line at the playhead. */
+.tf-labels text { font-size: 20px; fill: #a99fc4; }
+.tf-labels .tf-target { font-weight: 700; fill: #6330db; }
+.tf-syllable { fill: #6330db; font-size: 32px; font-weight: 700; text-anchor: middle; }
+.tf-scene, .tf-scene [class^="tf-"] { animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.tf-scene { animation-name: tf-scene; }
+.tf-scene .tf-trace { animation-name: tf-trace; }
+.tf-scene .tf-dot { animation-name: tf-dot; }
+.tf-scene .tf-wall-top { animation-name: tf-wall-top; }
+.tf-scene .tf-wall-bottom { animation-name: tf-wall-bottom; }
+.tf-scene .tf-gold { animation-name: tf-gold; }
+.tf-scene .tf-ring { animation-name: tf-ring; transform-origin: 250px 200px; }
+.tf-scene .tf-arrow { animation-name: tf-arrow; }
+.tf-scene .tf-check { animation-name: tf-check; transform-origin: 645px 200px; }
+@keyframes tf-scene { 0%, 100% { opacity: 0; } 4%, 95% { opacity: 1; } }
+@keyframes tf-trace { to { transform: translateX(-700px); } }
+@keyframes tf-dot {
+    0% { transform: translateY(510px); fill: #6330db; }
+    17.143% { transform: translateY(510px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    31.429% { transform: translateY(324px); }
+    45.714% { transform: translateY(324px); fill: #6330db; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    60%, 100% { transform: translateY(200px); fill: #1fc775; }
+}
+@keyframes tf-wall-top { 0%, 31% { transform: translateY(10px); } 40%, 60% { transform: translateY(80px); } 69%, 100% { transform: translateY(152px); } }
+@keyframes tf-wall-bottom { 0%, 31% { transform: translateY(560px); } 40%, 60% { transform: translateY(385px); } 69%, 100% { transform: translateY(248px); } }
+@keyframes tf-gold { 0%, 66% { opacity: 0; } 74%, 100% { opacity: 1; } }
+@keyframes tf-ring { 0%, 67% { opacity: 0; transform: scale(.1); animation-timing-function: ease-out; } 67.5% { opacity: .85; transform: scale(.1); animation-timing-function: ease-out; } 79%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes tf-arrow { 0%, 52% { opacity: 1; transform: translateY(0); } 8%, 24%, 40% { transform: translateY(-14px); } 16%, 32%, 48% { transform: translateY(0); } 58%, 100% { opacity: 0; } }
+@keyframes tf-check { 0%, 70% { opacity: 0; transform: scale(.4); } 75% { opacity: 1; transform: scale(1.15); } 78%, 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tf-scene, .tf-scene [class^="tf-"] { animation-play-state: paused; animation-delay: -6s; } }
+.fact .feature-shot { margin-top: 8px; }
+@media (min-width: 640px) { .fact .feature-shot { margin-top: auto; } }
 @media (min-width: 1100px) {
     .stair:nth-child(1) { min-height: 300px; }
+    .stair:nth-child(1):has(.feature-shot) { min-height: 480px; }
     .stair:nth-child(2) { min-height: 340px; }
+    .stair:nth-child(2):has(.feature-shot) { min-height: 505px; }
     .stair:nth-child(3) { min-height: 380px; }
+    .stair:nth-child(3):has(.feature-shot) { min-height: 530px; }
     .stair:nth-child(4) { min-height: 420px; }
+    .stair:nth-child(4):has(.feature-shot) { min-height: 555px; }
 }
 
 .pro {

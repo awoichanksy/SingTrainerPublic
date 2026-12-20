@@ -79,8 +79,45 @@ PITCH_SVG = '''<svg class="pitch" role="img" aria-label="{art}" viewBox="0 0 560
                     <rect x="368" y="122" width="84" height="60" rx="18" fill="url(#chip)" /><text x="410" y="160" fill="#fff">re</text>
                     <rect x="470" y="122" width="84" height="60" rx="18" fill="#eadfff" /><text x="512" y="160" fill="#6330db">mi</text>
                 </g>
+                <g font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#8a5200" stroke="#f8f5ff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">
+                    <text x="66" y="440">+4<tspan font-size="17" dx="4">XP</tspan></text><text x="254" y="272">+5<tspan font-size="17" dx="4">XP</tspan></text><text x="410" y="104">+8<tspan font-size="17" dx="4">XP</tspan></text>
+                </g>
                 <circle cx="410" cy="152" r="9" fill="#f2a65a" stroke="#fff" stroke-width="3" />
             </svg>'''
+
+
+TONE_FINDER_SVG = '''<svg class="feature-shot tone-finder" aria-hidden="true" viewBox="0 0 720 577">
+                <defs>
+                    <linearGradient id="tf-voice" gradientUnits="userSpaceOnUse" x1="0" y1="324" x2="0" y2="200"><stop offset="0" stop-color="#6330db" /><stop offset="1" stop-color="#1fc775" /></linearGradient>
+                    <clipPath id="tf-past"><rect x="90" width="160" height="577" /></clipPath>
+                </defs>
+                <rect width="720" height="577" fill="#fbfaff" />
+                <path d="M0 76H720 M0 138H720 M0 200H720 M0 262H720 M0 324H720 M0 386H720 M0 448H720 M0 510H720 M0 572H720" stroke="#ece5fb" stroke-width="2" />
+                <g class="tf-scene">
+                    <g class="tf-wall-top"><rect y="-577" width="720" height="577" fill="#ded2fb" opacity=".75" /><path d="M0 0H720" stroke="#8e63f5" stroke-width="3" /><g class="tf-gold"><rect y="-577" width="720" height="577" fill="#fdecc9" /><path d="M0 0H720" stroke="#f5b53a" stroke-width="5" /></g></g>
+                    <g class="tf-wall-bottom"><rect width="720" height="577" fill="#ded2fb" opacity=".75" /><path d="M0 0H720" stroke="#8e63f5" stroke-width="3" /><g class="tf-gold"><rect width="720" height="577" fill="#fdecc9" /><path d="M0 0H720" stroke="#f5b53a" stroke-width="5" /></g></g>
+                    <g class="tf-labels"><text x="24" y="83">G3</text><text x="24" y="145">F♯3</text><text x="24" y="207" class="tf-target">F3</text><text x="24" y="269">E3</text><text x="24" y="331">D♯3</text><text x="24" y="393">D3</text><text x="24" y="455">C♯3</text><text x="24" y="517">C3</text></g>
+                    <path d="M90 200H250" stroke="#a98ff0" stroke-width="3" stroke-dasharray="9 8" />
+                    <rect x="250" y="172" width="330" height="56" rx="16" fill="#dccffa" />
+                    <text class="tf-syllable" x="415" y="211">mmm</text>
+                    <path d="M250 0V577" stroke="#6330db" stroke-width="5" />
+                    <g clip-path="url(#tf-past)"><path class="tf-trace" d="M-50 510H370C420 510 420 324 470 324H570C620 324 620 200 670 200H1000" fill="none" stroke="url(#tf-voice)" stroke-width="12" stroke-linecap="round" /></g>
+                    <circle class="tf-ring" cx="250" cy="200" r="130" fill="none" stroke="#fab329" stroke-width="7" />
+                    <circle class="tf-dot" cx="250" r="15" stroke="#fff" stroke-width="4" />
+                    <path class="tf-arrow" d="M330 470V410M306 434L330 410L354 434" fill="none" stroke="#6330db" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                    <g class="tf-check"><circle cx="645" cy="200" r="32" fill="#fab329" /><path d="M631 201L641 211L660 190" fill="none" stroke="#543005" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g>
+                </g>
+            </svg>'''
+
+
+def feature_shot(name, lang, height):
+    """Cropped app screen for a feature. Languages without their own capture show none."""
+    if name == "finder":
+        return TONE_FINDER_SVG
+    file = f"feature-{lang}-{name}.jpg"
+    if not (ROOT / "assets/shots" / file).exists():
+        return ""
+    return f'<img class="feature-shot" src="../assets/shots/{file}" alt="" width="720" height="{height}" loading="lazy" />'
 
 
 def canu_page(folder, lang, html_lang):
@@ -101,9 +138,13 @@ def canu_page(folder, lang, html_lang):
     else:
         sw = switcher(folder if folder in LANGS else "en", NAMES[lang])
     stairs = "\n                ".join(
-        f'<article class="stair"><span class="chip" aria-hidden="true">{chip}</span><h3>{t[f"f{i}t"]}</h3><p>{t[f"f{i}p"]}</p></article>'
-        for i, chip in enumerate(["do", "re", "mi", "fa"], 1))
-    more = "\n                ".join(f'<div class="fact"><h3>{t[f"m{i}t"]}</h3><p>{t[f"m{i}p"]}</p></div>' for i in range(1, 9))
+        f'<article class="stair"><span class="chip" aria-hidden="true">{chip}</span><h3>{t[f"f{i}t"]}</h3><p>{t[f"f{i}p"]}</p>{feature_shot(name, shot_lang, height)}</article>'
+        for i, (chip, name, height) in enumerate(
+            [("do", "focus", 481), ("re", "pitch", 481), ("mi", "voice", 481), ("fa", "path", 752)], 1))
+    more = "\n                ".join(
+        f'<div class="fact"><h3>{t[f"m{i}t"]}</h3><p>{t[f"m{i}p"]}</p>{feature_shot(name, shot_lang, height)}</div>'
+        for i, name, height in [(1, "result", 577), (3, "xp", 577), (7, "finder", 577), (8, "stats", 577),
+                                (2, "builder", 752), (4, "goals", 752), (5, "tempo", 752), (6, "theme", 752)])
     pro = "".join(f"<li>{t[f'p{i}']}</li>" for i in range(1, 6))
     faq = "\n                ".join(f'<details class="faq"><summary>{t[f"q{i}"]}</summary><p>{t[f"a{i}"]}</p></details>' for i in range(1, 5))
     return f'''{head(t, html_lang, "../assets/canu-logo.png", "../styles.css")}
