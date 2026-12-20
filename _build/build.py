@@ -103,7 +103,7 @@ def canu_page(folder, lang, html_lang):
     stairs = "\n                ".join(
         f'<article class="stair"><span class="chip" aria-hidden="true">{chip}</span><h3>{t[f"f{i}t"]}</h3><p>{t[f"f{i}p"]}</p></article>'
         for i, chip in enumerate(["do", "re", "mi", "fa"], 1))
-    more = "\n                ".join(f'<div class="fact"><h3>{t[f"m{i}t"]}</h3><p>{t[f"m{i}p"]}</p></div>' for i in range(1, 7))
+    more = "\n                ".join(f'<div class="fact"><h3>{t[f"m{i}t"]}</h3><p>{t[f"m{i}p"]}</p></div>' for i in range(1, 9))
     pro = "".join(f"<li>{t[f'p{i}']}</li>" for i in range(1, 6))
     faq = "\n                ".join(f'<details class="faq"><summary>{t[f"q{i}"]}</summary><p>{t[f"a{i}"]}</p></details>' for i in range(1, 5))
     return f'''{head(t, html_lang, "../assets/canu-logo.png", "../styles.css")}
@@ -148,7 +148,7 @@ def canu_page(folder, lang, html_lang):
 
     <section class="shell section stack" aria-labelledby="more-title">
         <h2 class="h2 narrow" id="more-title">{t["m_title"]}</h2>
-        <div class="facts">
+        <div class="facts facts-eight">
                 {more}
         </div>
     </section>
